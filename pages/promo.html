@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Special Promotions and Offers - Restaurant 4 Dara">
+  <meta name="keywords" content="Malaysian food promotions, special offers, restaurant deals">
+  <title>Promotions | Restaurant 4 Dara</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/default-styles.css">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/promo.css">
+  <link rel="stylesheet" href="../css/back-to-top.css">
+  <link rel="icon" type="image/x-icon" href="../assets/favicon.ico">
+</head>
+<body>
+  <!-- Header Placeholder -->
+  <div id="header-placeholder"></div>
+
+  <!-- Replaced static hero with swipeable carousel section -->
+  <!-- Promotional Carousel Section -->
+  <section class="promo-carousel-section">
+    <div class="carousel-container">
+      <!-- Carousel Slides -->
+      <div class="carousel-track">
+        <!-- Slide 1: Free Dish Nasi Lemak Promotion -->
+        <div class="carousel-slide active">
+          <div class="slide-background" style="background-image: url('../public/images/free-20dish.jpeg')"></div>
+        </div>
+
+        <!-- Slide 2: New Year Mega Sale -->
+        <div class="carousel-slide">
+          <div class="slide-background" style="background-image: url('../public/images/promo.jpeg')"></div>
+        </div>
+
+        <!-- Slide 3: Monthly Special Offer -->
+        <div class="carousel-slide">
+          <div class="slide-background" style="background-image: url('../public/images/offer.jpeg')"></div>
+        </div>
+
+        <!-- Slide 4: Voucher Promotion -->
+        <div class="carousel-slide">
+          <div class="slide-background" style="background-image: url('../public/images/voucher.jpeg')"></div>
+        </div>
+
+        <!-- Added Slide 5: Noodle Menu -->
+        <div class="carousel-slide">
+          <div class="slide-background" style="background-image: url('../public/images/noodle.jpeg')"></div>
+        </div>
+
+        <!-- Added Slide 6: Beverage Menu -->
+        <div class="carousel-slide">
+          <div class="slide-background" style="background-image: url('../public/images/beverages.jpeg')"></div>
+        </div>
+
+        <!-- Added Slide 7: Rice Dishes Menu -->
+        <div class="carousel-slide">
+          <div class="slide-background" style="background-image: url('../public/images/rice-dish.jpeg')"></div>
+        </div>
+
+        <!-- Added Slide 8: Restaurant Branding -->
+        <div class="carousel-slide">
+          <div class="slide-background" style="background-image: url('../public/images/restoran-4-dara.png')"></div>
+        </div>
+      </div>
+
+      <!-- Navigation Arrows -->
+      <button class="carousel-arrow carousel-arrow-left" aria-label="Previous slide">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+      </button>
+      <button class="carousel-arrow carousel-arrow-right" aria-label="Next slide">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+      </button>
+
+      <!-- Pagination Dots -->
+      <div class="carousel-pagination">
+        <button class="pagination-dot active" data-slide="0" aria-label="Go to slide 1"></button>
+        <button class="pagination-dot" data-slide="1" aria-label="Go to slide 2"></button>
+        <button class="pagination-dot" data-slide="2" aria-label="Go to slide 3"></button>
+        <button class="pagination-dot" data-slide="3" aria-label="Go to slide 4"></button>
+        <!-- Added 4 more pagination dots for slides 5-8 -->
+        <button class="pagination-dot" data-slide="4" aria-label="Go to slide 5"></button>
+        <button class="pagination-dot" data-slide="5" aria-label="Go to slide 6"></button>
+        <button class="pagination-dot" data-slide="6" aria-label="Go to slide 7"></button>
+        <button class="pagination-dot" data-slide="7" aria-label="Go to slide 8"></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Static Promo Details Section -->
+  <section class="promo-details">
+    <div class="promo-details-container">
+      <h2 class="section-title">Why Choose Restaurant 4 Dara?</h2>
+      
+      <div class="promo-features">
+        <!-- Removed emoji icons and added data attributes for background styling -->
+        <div class="feature-card fade-in-up" data-feature="authentic">
+          <h3>Authentic Recipes</h3>
+          <p>Traditional Malaysian flavours passed down through generations, prepared with love and respect for our heritage</p>
+        </div>
+        
+        <div class="feature-card fade-in-up" data-feature="fresh">
+          <h3>Fresh Ingredients</h3>
+          <p>Locally sourced herbs and spices, ensuring every dish delivers the freshest and most authentic taste</p>
+        </div>
+        
+        <div class="feature-card fade-in-up" data-feature="chefs">
+          <h3>Expert Chefs</h3>
+          <p>Our experienced culinary team brings decades of expertise in traditional Malaysian cooking techniques</p>
+        </div>
+
+        <div class="feature-card fade-in-up" data-feature="service">
+          <h3>Quick Service</h3>
+          <p>Fast and efficient service without compromising on quality - perfect for dine-in or takeaway</p>
+        </div>
+      </div>
+
+      <div class="promo-cta-section">
+        <h3>Ready to Experience Authentic Malaysian Cuisine?</h3>
+        <div class="cta-buttons">
+          <a href="menu.html" class="cta-btn">View Full Menu</a>
+          <a href="order.html" class="cta-btn cta-btn-outline">Place Order</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer Placeholder -->
+  <div id="footer-placeholder"></div>
+
+  <!-- Back to Top Button -->
+  <button id="backToTopBtn" class="back-to-top" aria-label="Back to top">↑</button>
+
+  <!-- Scripts -->
+  <script src="../js/loadLayout.js"></script>
+  <script src="../js/promo.js"></script>
+  <script src="../js/back-to-top.js"></script>
+</body>
+</html>

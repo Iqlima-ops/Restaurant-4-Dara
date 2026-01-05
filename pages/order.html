@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Place your order at Restaurant 4 Dara">
+  <title>Order - Restaurant 4 Dara</title>
+  <link rel="stylesheet" href="../css/default-styles.css">
+  <link rel="stylesheet" href="../css/styles.css">
+  <!-- Added animation stylesheets -->
+  <link rel="stylesheet" href="../css/page-animations.css">
+  <!-- Added back-to-top CSS -->
+  <link rel="stylesheet" href="../css/back-to-top.css">
+</head>
+<body>
+  <div id="header-placeholder"></div>
+
+  <!-- Updated to match index.html#order wireframe structure -->
+  <section class="section" style="padding: 0;">
+    <div class="wireframe-container">
+      <div class="wireframe-content">
+        <!-- Top centered heading block -->
+        <div class="wf-block wf-block-primary">
+          <h1>Order Your Favorite Dishes</h1>
+        </div>
+        
+        <!-- Second centered block -->
+        <div class="wf-block wf-block-secondary">
+          <p>Experience the authentic taste of Malaysian cuisine</p>
+        </div>
+        
+        <!-- Main content block -->
+        <div class="wf-block wf-block-main">
+          <h3>Ready to place your order?</h3>
+          <p>Fill in the form below for dine-in reservations or takeaway orders</p>
+        </div>
+        
+        <!-- Restaurant 4 Dara logo -->
+        <div class="wf-logo-container">
+          <img src="../assets/logo.png" alt="Restaurant 4 Dara Logo" class="wf-logo-image">
+        </div>
+        
+        <!-- Bottom CTA block -->
+        <div class="wf-block wf-block-cta">
+          <button onclick="document.getElementById('order-form-section').scrollIntoView({behavior: 'smooth'})" class="btn btn-primary btn-lg">Start Your Order</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Replaced entire form with the exact structure from index.html#order -->
+    <!-- ORDER FORM - matches wireframe with large centered form box -->
+    <div id="order-form-section" class="wireframe-form-section">
+      <div class="wireframe-form-container">
+        <h2 style="text-align: center; margin-bottom: 2rem;">Order Form</h2>
+        
+        <form id="orderForm" class="wireframe-form wf-large-form">
+          <!-- Added Order Type Selection at the top -->
+          <div class="form-group">
+            <label class="form-label">Order Type *</label>
+            <div class="order-type-selector">
+              <label class="order-type-option">
+                <input type="radio" name="orderType" value="dine-in" checked>
+                <span class="order-type-label">Dine In</span>
+              </label>
+              <label class="order-type-option">
+                <input type="radio" name="orderType" value="delivery">
+                <span class="order-type-label">Delivery</span>
+              </label>
+              <label class="order-type-option">
+                <input type="radio" name="orderType" value="reservation">
+                <span class="order-type-label">Reservation</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- 1. Full Name -->
+          <div class="form-group">
+            <label for="fullName" class="form-label">Full Name *</label>
+            <input type="text" id="fullName" name="fullName" class="form-input" required>
+            <div class="form-error">Please enter your full name</div>
+          </div>
+
+          <!-- 2. Delivery Address - Show only for Delivery -->
+          <div class="form-group" id="deliveryAddressGroup">
+            <label for="deliveryAddress" class="form-label">Delivery Address *</label>
+            <textarea id="deliveryAddress" name="deliveryAddress" class="form-textarea" rows="3"></textarea>
+            <div class="form-error">Please enter your delivery address</div>
+          </div>
+
+          <!-- 3. Phone Number -->
+          <div class="form-group">
+            <label for="phone" class="form-label">Phone Number *</label>
+            <input type="tel" id="phone" name="phone" class="form-input" required>
+            <div class="form-error">Please enter a valid phone number</div>
+          </div>
+
+          <!-- Added Reservation Date - Show only for Reservation -->
+          <div class="form-group" id="reservationDateGroup" style="display: none;">
+            <label for="reservationDate" class="form-label">Reservation Date *</label>
+            <input type="date" id="reservationDate" name="reservationDate" class="form-input">
+            <div class="form-error">Please select a reservation date</div>
+          </div>
+
+          <!-- Added Reservation Time - Show only for Reservation -->
+          <div class="form-group" id="reservationTimeGroup" style="display: none;">
+            <label for="reservationTime" class="form-label">Reservation Time *</label>
+            <input type="time" id="reservationTime" name="reservationTime" class="form-input">
+            <div class="form-error">Please select a reservation time</div>
+          </div>
+
+          <!-- Added Number of Pax - Show only for Reservation -->
+          <div class="form-group" id="numberOfPaxGroup" style="display: none;">
+            <label for="numberOfPax" class="form-label">Number of Pax *</label>
+            <input type="number" id="numberOfPax" name="numberOfPax" class="form-input" min="1" max="50" placeholder="Enter number of guests">
+            <div class="form-error">Please enter number of guests (minimum 1)</div>
+          </div>
+
+          <!-- 4. Select Dish - Hide for Reservation -->
+          <div class="form-group" id="dishSelectGroup">
+            <label for="dishSelect" class="form-label">Select Dish *</label>
+            <select id="dishSelect" name="dishSelect" class="form-input">
+              <option value="">-- Select a dish --</option>
+              <!-- All menu items will be dynamically populated from menu-data.js -->
+            </select>
+          </div>
+
+          <!-- Quantity - Hide for Reservation -->
+          <div class="form-group" id="quantityGroup">
+            <label for="quantity" class="form-label">Quantity</label>
+            <input type="number" id="quantity" name="quantity" class="form-input" min="1" max="50" value="1">
+          </div>
+
+          <!-- Add to Order button - Hide for Reservation -->
+          <button type="button" id="addItemBtn" class="btn btn-add-item" style="width: 100%; margin-bottom: 1rem;">Add to Order</button>
+
+          <!-- Order Items List - Hide for Reservation -->
+          <div id="orderItemsList" class="order-items-list" style="margin-bottom: 1rem; display: none;">
+            <h4 style="margin-bottom: 0.5rem;">Order Items:</h4>
+            <ul id="orderItems" style="list-style: none; padding: 0;"></ul>
+          </div>
+
+          <!-- 5. Additional Notes -->
+          <div class="form-group">
+            <label for="additionalNotes" class="form-label">Additional Notes</label>
+            <textarea id="additionalNotes" name="additionalNotes" class="form-textarea" rows="3" placeholder="Any special requests or dietary requirements..."></textarea>
+          </div>
+
+          <!-- 6. Payment Method - Hide for Reservation -->
+          <div class="form-group" id="paymentMethodGroup">
+            <label for="paymentMethod" class="form-label">Payment Method *</label>
+            <select id="paymentMethod" name="paymentMethod" class="form-input">
+              <option value="">Select payment method</option>
+              <option value="cash">Cash on Delivery</option>
+              <option value="online-banking">Online Banking</option>
+              <option value="e-wallet">E-Wallet (Touch 'n Go / GrabPay)</option>
+              <option value="card">Credit / Debit Card</option>
+            </select>
+            <div class="form-error">Please select a payment method</div>
+          </div>
+
+          <!-- 7. Total Price - Hide for Reservation -->
+          <div class="form-group" id="totalPriceGroup">
+            <label for="totalPrice" class="form-label">Total Price (RM) *</label>
+            <input type="text" id="totalPrice" name="totalPrice" class="form-input" readonly style="background-color: #f5f5f5; cursor: not-allowed;" value="0.00">
+            <div class="form-error">Please add at least one item to your order</div>
+          </div>
+
+          <!-- Updated submit button text to be dynamic -->
+          <button type="submit" class="btn btn-primary btn-lg" style="width: 100%;" id="submitBtn">Place Order</button>
+        </form>
+
+        <div id="orderSuccess" style="display: none; margin-top: 2rem; padding: 2rem; background-color: var(--color-surface); border-radius: 8px; text-align: center;">
+          <h3 style="color: var(--color-primary); margin-bottom: 1rem;">Order Submitted Successfully!</h3>
+          <p>Thank you for your order. We will contact you shortly to confirm the details.</p>
+          <button onclick="resetOrderForm()" class="btn btn-primary" style="margin-top: 1rem;">Place Another Order</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="footer-placeholder"></div>
+
+  <script src="../js/loadLayout.js"></script>
+  <script src="../js/menu-data.js"></script>
+  <script src="../js/orderForm.js"></script>
+  <script src="../js/app.js"></script>
+  <!-- Added page animations script -->
+  <script src="../js/page-animations.js"></script>
+  <!-- Added Back to Top button and script -->
+  <button id="backToTop" class="back-to-top" aria-label="Back to top">↑</button>
+  <script src="../js/back-to-top.js"></script>
+</body>
+</html>

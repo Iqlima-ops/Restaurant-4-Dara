@@ -1,0 +1,620 @@
+/* Promotional Page Styles - Tealive-Inspired Carousel */
+
+/* ========== CAROUSEL SECTION ========== */
+.promo-carousel-section {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: #1a1a1a;
+}
+
+.carousel-container {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  min-height: 600px;
+  max-height: 900px;
+}
+
+/* Carousel Track */
+.carousel-track {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Individual Slides */
+.carousel-slide {
+  position: relative;
+  flex: 0 0 100%;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* Slide Background Image */
+.slide-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-size: contain; /* Changed from cover to contain to show full images without zooming */
+  background-position: center;
+  background-repeat: no-repeat;
+  background-color: #1a1a1a; /* Added background color to fill empty space around contained images */
+  transition: transform 0.8s ease;
+}
+
+/* Zoom effect on active slide */
+.carousel-slide.active .slide-background {
+  animation: zoomIn 8s ease-out forwards;
+}
+
+@keyframes zoomIn {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.1);
+  }
+}
+
+/* Slide Overlay for text readability */
+.slide-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.3) 0%, rgba(0, 0, 0, 0.6) 50%, rgba(0, 0, 0, 0.8) 100%);
+  z-index: 1;
+}
+
+/* Slide Content */
+.slide-content {
+  position: relative;
+  z-index: 2;
+  max-width: 900px;
+  padding: 2rem;
+  text-align: center;
+  color: #ffffff;
+}
+
+/* Slide Text Elements */
+.slide-title {
+  font-family: var(--font-heading);
+  font-size: 4.5rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 1.5rem;
+  letter-spacing: 2px;
+  text-shadow: 3px 3px 15px rgba(0, 0, 0, 0.5);
+  line-height: 1.2;
+}
+
+.slide-subtitle {
+  font-family: var(--font-body);
+  font-size: 1.8rem;
+  color: #f8f5f1;
+  font-weight: 400;
+  margin-bottom: 1.5rem;
+  letter-spacing: 1px;
+  text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.5);
+}
+
+.slide-description {
+  font-family: var(--font-body);
+  font-size: 1.2rem;
+  color: #e0e0e0;
+  line-height: 1.8;
+  margin-bottom: 2rem;
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+  text-shadow: 1px 1px 8px rgba(0, 0, 0, 0.5);
+}
+
+.slide-price {
+  font-family: var(--font-heading);
+  font-size: 3rem;
+  color: #d4af37;
+  font-weight: 700;
+  margin-bottom: 2rem;
+  text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.6);
+}
+
+/* Slide CTA Button */
+.slide-cta {
+  display: inline-block;
+  padding: 1.2rem 3.5rem;
+  font-family: var(--font-body);
+  font-size: 1.2rem;
+  font-weight: 600;
+  text-decoration: none;
+  color: #ffffff;
+  background: #8b1e3f;
+  border: 2px solid #8b1e3f;
+  border-radius: 50px;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  box-shadow: 0 10px 30px rgba(139, 30, 63, 0.4);
+}
+
+.slide-cta:hover {
+  background: #a52548;
+  transform: translateY(-3px);
+  box-shadow: 0 15px 40px rgba(139, 30, 63, 0.6);
+}
+
+/* Text Animation Classes */
+.carousel-slide.active .slide-fade-in {
+  animation: slideTextIn 0.8s ease-out forwards;
+}
+
+.carousel-slide.active .slide-fade-in-delay {
+  animation: slideTextIn 0.8s ease-out 0.2s forwards;
+  opacity: 0;
+}
+
+.carousel-slide.active .slide-fade-in-delay-2 {
+  animation: slideTextIn 0.8s ease-out 0.4s forwards;
+  opacity: 0;
+}
+
+.carousel-slide.active .slide-fade-in-delay-3 {
+  animation: slideTextIn 0.8s ease-out 0.6s forwards;
+  opacity: 0;
+}
+
+.carousel-slide.active .slide-fade-in-delay-4 {
+  animation: slideTextIn 0.8s ease-out 0.8s forwards;
+  opacity: 0;
+}
+
+@keyframes slideTextIn {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ========== NAVIGATION ARROWS ========== */
+.carousel-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  color: #ffffff;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.carousel-arrow:hover {
+  background: rgba(139, 30, 63, 0.9);
+  border-color: #8b1e3f;
+  transform: translateY(-50%) scale(1.1);
+}
+
+.carousel-arrow-left {
+  left: 2rem;
+}
+
+.carousel-arrow-right {
+  right: 2rem;
+}
+
+/* ========== PAGINATION DOTS ========== */
+.carousel-pagination {
+  position: absolute;
+  bottom: 3rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  display: flex;
+  gap: 1rem;
+}
+
+.pagination-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.4);
+  border: 2px solid rgba(255, 255, 255, 0.6);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  padding: 0;
+}
+
+.pagination-dot:hover {
+  background: rgba(255, 255, 255, 0.7);
+  transform: scale(1.2);
+}
+
+.pagination-dot.active {
+  background: #8b1e3f;
+  border-color: #8b1e3f;
+  width: 40px;
+  border-radius: 10px;
+}
+
+/* ========== STATIC PROMO DETAILS SECTION ========== */
+.promo-details {
+  padding: 6rem 2rem;
+  background: linear-gradient(to bottom, #f8f5f1 0%, #ffffff 100%);
+}
+
+.promo-details-container {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.section-title {
+  font-family: var(--font-heading);
+  font-size: 3.5rem;
+  color: #1a1a1a;
+  text-align: center;
+  margin-bottom: 4rem;
+  font-weight: 700;
+}
+
+/* Feature Cards Grid */
+.promo-features {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2.5rem;
+  margin-bottom: 5rem;
+}
+
+.feature-card {
+  /* Removed white background and ensured background image covers full area */
+  position: relative;
+  background: transparent; /* Changed from #ffffff to transparent */
+  padding: 3rem 2rem;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  transition: all 0.4s ease;
+  border: 2px solid transparent;
+  overflow: hidden;
+  min-height: 320px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* Increased background image visibility to match about.html concept cards */
+.feature-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover; /* Ensures image covers entire area */
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 1; /* Changed from 0.15 to 1 */
+  transition: all 0.5s ease;
+  z-index: 0;
+}
+
+/* Added darker semi-transparent overlay similar to concept cards for better background visibility */
+.feature-card::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.75) 0%, rgba(255, 255, 255, 0.85) 100%); /* Changed gradient */
+  z-index: 1;
+  transition: all 0.4s ease;
+}
+
+/* Background images for each feature type */
+.feature-card[data-feature="authentic"]::before {
+  background-image: url("../public/images/authentic-recipes-bg.jpg");
+}
+
+.feature-card[data-feature="fresh"]::before {
+  background-image: url("../public/images/fresh-ingredients-bg.jpg");
+  /* Added explicit properties to ensure full coverage */
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+}
+
+.feature-card[data-feature="chefs"]::before {
+  background-image: url("../public/images/expert-chefs-bg.jpg");
+}
+
+.feature-card[data-feature="service"]::before {
+  background-image: url("../public/images/quick-service-bg.jpg");
+}
+
+/* Hover effect - increase background image opacity and scale */
+.feature-card:hover::before {
+  opacity: 0.25;
+  transform: scale(1.05);
+}
+
+/* Reduced overlay opacity on hover to show more background */
+.feature-card:hover::after {
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.65) 0%, rgba(255, 255, 255, 0.75) 100%); /* Changed gradient */
+}
+
+.feature-card:hover {
+  transform: translateY(-15px);
+  box-shadow: 0 20px 50px rgba(139, 30, 63, 0.2);
+  border-color: #8b1e3f;
+}
+
+/* Removed .feature-icon styles as icons are removed */
+
+/* Ensure text content stays above overlays */
+.feature-card h3 {
+  position: relative;
+  z-index: 2;
+  font-family: var(--font-heading);
+  font-size: 1.8rem;
+  color: #8b1e3f;
+  margin-bottom: 1rem;
+  font-weight: 600;
+}
+
+.feature-card p {
+  position: relative;
+  z-index: 2;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  color: #666666;
+  line-height: 1.8;
+}
+
+/* CTA Section */
+.promo-cta-section {
+  text-align: center;
+  padding: 4rem 2rem;
+  background: linear-gradient(135deg, #8b1e3f 0%, #a52548 100%);
+  border-radius: 25px;
+  color: #ffffff;
+}
+
+.promo-cta-section h3 {
+  font-family: var(--font-heading);
+  font-size: 2.5rem;
+  margin-bottom: 2.5rem;
+  font-weight: 600;
+}
+
+.cta-buttons {
+  display: flex;
+  gap: 2rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.cta-btn {
+  display: inline-block;
+  padding: 1.2rem 3rem;
+  font-family: var(--font-body);
+  font-size: 1.1rem;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 50px;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+}
+
+.cta-btn {
+  background: #ffffff;
+  color: #8b1e3f;
+  border: 2px solid #ffffff;
+}
+
+.cta-btn:hover {
+  background: transparent;
+  color: #ffffff;
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+.cta-btn-outline {
+  background: transparent;
+  color: #ffffff;
+  border: 2px solid #ffffff;
+}
+
+.cta-btn-outline:hover {
+  background: #ffffff;
+  color: #8b1e3f;
+}
+
+/* Fade-in animation for feature cards */
+.fade-in-up {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.6s ease;
+}
+
+.fade-in-up.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ========== RESPONSIVE DESIGN ========== */
+@media (max-width: 1024px) {
+  .slide-title {
+    font-size: 3.5rem;
+  }
+
+  .slide-subtitle {
+    font-size: 1.5rem;
+  }
+
+  .promo-features {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+  }
+
+  .carousel-arrow {
+    width: 50px;
+    height: 50px;
+  }
+
+  .carousel-arrow-left {
+    left: 1rem;
+  }
+
+  .carousel-arrow-right {
+    right: 1rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .carousel-container {
+    height: 80vh;
+    min-height: 500px;
+  }
+
+  .slide-title {
+    font-size: 2.5rem;
+  }
+
+  .slide-subtitle {
+    font-size: 1.2rem;
+  }
+
+  .slide-description {
+    font-size: 1rem;
+  }
+
+  .slide-price {
+    font-size: 2.2rem;
+  }
+
+  .slide-cta {
+    padding: 1rem 2.5rem;
+    font-size: 1rem;
+  }
+
+  .carousel-arrow {
+    width: 45px;
+    height: 45px;
+  }
+
+  .carousel-arrow-left {
+    left: 0.5rem;
+  }
+
+  .carousel-arrow-right {
+    right: 0.5rem;
+  }
+
+  .carousel-pagination {
+    bottom: 2rem;
+  }
+
+  .promo-features {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .section-title {
+    font-size: 2.5rem;
+  }
+
+  .promo-cta-section h3 {
+    font-size: 2rem;
+  }
+
+  .cta-buttons {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .cta-btn {
+    width: 100%;
+    max-width: 300px;
+  }
+}
+
+@media (max-width: 480px) {
+  .slide-title {
+    font-size: 2rem;
+  }
+
+  .slide-subtitle {
+    font-size: 1rem;
+  }
+
+  .slide-description {
+    font-size: 0.9rem;
+  }
+
+  .slide-price {
+    font-size: 1.8rem;
+  }
+
+  .carousel-arrow {
+    width: 40px;
+    height: 40px;
+  }
+
+  .pagination-dot {
+    width: 10px;
+    height: 10px;
+  }
+
+  .pagination-dot.active {
+    width: 30px;
+  }
+
+  .section-title {
+    font-size: 2rem;
+  }
+}
+
+/* Disable animations for users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .carousel-track {
+    transition: none;
+  }
+
+  .slide-background {
+    animation: none;
+  }
+
+  .slide-fade-in,
+  .slide-fade-in-delay,
+  .slide-fade-in-delay-2,
+  .slide-fade-in-delay-3,
+  .slide-fade-in-delay-4 {
+    animation: none;
+    opacity: 1;
+  }
+}

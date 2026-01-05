@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Share your feedback about Restaurant 4 Dara">
+  <title>Feedback - Restaurant 4 Dara</title>
+  <link rel="stylesheet" href="../css/default-styles.css">
+  <link rel="stylesheet" href="../css/styles.css">
+  <!-- Added animation stylesheets -->
+  <link rel="stylesheet" href="../css/page-animations.css">
+  <!-- Added back-to-top CSS -->
+  <link rel="stylesheet" href="../css/back-to-top.css">
+</head>
+<body>
+  <div id="header-placeholder"></div>
+
+  <!-- Feedback Hero -->
+  <section class="section" style="padding-top: 6rem;">
+    <div class="wireframe-container">
+      <div class="wireframe-content">
+        <!-- Title Bar (wireframe top bar) -->
+        <div class="wf-block wf-block-primary">
+          <h1>Customer Feedback</h1>
+        </div>
+
+        <!-- Large Textarea Container (wireframe main content area) -->
+        <div class="wf-feedback-form">
+          <form id="feedbackForm">
+            <div class="form-group">
+              <label for="feedbackName" class="form-label">Name *</label>
+              <input type="text" id="feedbackName" name="feedbackName" class="form-input" required>
+            </div>
+
+            <div class="form-group">
+              <label for="feedbackEmail" class="form-label">Email *</label>
+              <input type="email" id="feedbackEmail" name="feedbackEmail" class="form-input" required>
+            </div>
+
+            <div class="form-group">
+              <label for="feedbackMessage" class="form-label">Your Feedback *</label>
+              <textarea id="feedbackMessage" name="feedbackMessage" class="form-textarea" rows="8" placeholder="Share your experience with us..." required></textarea>
+            </div>
+
+            <!-- Rating Section - 5 button layout as per wireframe -->
+            <div class="form-group">
+              <label class="form-label">Rate Your Experience *</label>
+              <div class="wf-rating-buttons">
+                <button type="button" class="wf-rating-btn" data-rating="1">1</button>
+                <button type="button" class="wf-rating-btn" data-rating="2">2</button>
+                <button type="button" class="wf-rating-btn" data-rating="3">3</button>
+                <button type="button" class="wf-rating-btn" data-rating="4">4</button>
+                <button type="button" class="wf-rating-btn" data-rating="5">5</button>
+              </div>
+              <input type="hidden" id="ratingValue" name="rating" required>
+              <div class="form-error">Please select a rating</div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-lg" style="width: 100%; margin-top: 1rem;">Submit Feedback</button>
+          </form>
+
+          <div id="feedbackSuccess" style="display: none; margin-top: 2rem; padding: 2rem; background-color: var(--color-surface); border-radius: 8px; text-align: center;">
+            <h3 style="color: var(--color-primary); margin-bottom: 1rem;">Thank You for Your Feedback!</h3>
+            <p>We appreciate your input and will use it to improve our service.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="footer-placeholder"></div>
+
+  <button id="backToTop" class="back-to-top" aria-label="Back to top">↑</button>
+
+  <script src="../js/loadLayout.js"></script>
+  <!-- Added page animations script -->
+  <script src="../js/page-animations.js"></script>
+  <script src="../js/back-to-top.js"></script>
+  <script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const ratingButtons = document.querySelectorAll('.wf-rating-btn');
+    const ratingInput = document.getElementById('ratingValue');
+    const feedbackForm = document.getElementById('feedbackForm');
+
+    ratingButtons.forEach(button => {
+      button.addEventListener('click', function() {
+        const rating = this.getAttribute('data-rating');
+        ratingInput.value = rating;
+        
+        ratingButtons.forEach(btn => btn.classList.remove('active'));
+        this.classList.add('active');
+      });
+    });
+
+    feedbackForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      if (!ratingInput.value) {
+        alert('Please select a rating');
+        return;
+      }
+
+      document.getElementById('feedbackSuccess').style.display = 'block';
+      feedbackForm.reset();
+      ratingButtons.forEach(btn => btn.classList.remove('active'));
+      ratingInput.value = '';
+      
+      setTimeout(() => {
+        document.getElementById('feedbackSuccess').style.display = 'none';
+      }, 5000);
+    });
+  });
+  </script>
+</body>
+</html>
